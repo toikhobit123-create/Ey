@@ -212,8 +212,9 @@ internal object RoundEngine {
         val celestialStartMana = if (adventure.mutators.any { it.id == "mut_celestial_might" }) 4 else 1
         val enemyStartMana = maxOf(1, node.enemyStartingMana, celestialStartMana).coerceIn(1, 10)
 
+        val copiesPerCard = node.enemyDeckCopiesPerCard.coerceAtLeast(1)
         val enemyDeckList = node.enemyDeckCardIds
-            .flatMap { id -> CardCatalog.findCardOrNull(id)?.let { tmpl -> List(3) { tmpl } }.orEmpty() }
+            .flatMap { id -> CardCatalog.findCardOrNull(id)?.let { tmpl -> List(copiesPerCard) { tmpl } }.orEmpty() }
             .shuffled(activeRng)
         val hasFiniteDeck = enemyDeckList.isNotEmpty()
         val enemyPool = node.enemyDeckCardIds.mapNotNull { id ->

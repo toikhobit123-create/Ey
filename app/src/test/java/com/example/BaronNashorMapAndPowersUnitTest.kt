@@ -165,7 +165,8 @@ class BaronNashorMapAndPowersUnitTest {
         assertEquals("bn_boss", nodes[5].id)
         assertEquals(NodeType.FINAL_BOSS, nodes[5].type)
         assertEquals("Vực Thẳm", nodes[5].enemyPowerTitle)
-        assertEquals(99, nodes[5].enemyMaxHp)
+        assertEquals(1000, nodes[5].enemyMaxHp)
+        assertEquals(5, nodes[5].enemyStartingMana)
         assertTrue(nodes[5].nextNodeIds.isEmpty())
     }
 
@@ -199,8 +200,10 @@ class BaronNashorMapAndPowersUnitTest {
             rng = Random(42),
             rngSeed = 42L
         )
-        assertEquals(99, state.enemyMaxHp)
-        assertEquals(99, state.enemyNexusHp)
+        assertEquals(1000, state.enemyMaxHp)
+        assertEquals(1000, state.enemyNexusHp)
+        assertEquals(5, state.enemyMana)
+        assertEquals(5, state.enemyMaxMana)
 
         val baron = state.enemyBoard.firstOrNull { it.template.id == "card_baron_nashor" }
         assertNotNull("Baron Nashor must be summoned at game start under Vực Thẳm", baron)
@@ -281,7 +284,7 @@ class BaronNashorMapAndPowersUnitTest {
         )
         val baron = state.enemyBoard.first { it.template.id == "card_baron_nashor" }
         val logs = mutableListOf<String>()
-        // Lethal damage kills Baron Nashor -> triggers Vực Thẳm win even while enemyNexusHp == 99
+        // Lethal damage kills Baron Nashor -> triggers Vực Thẳm win even while enemyNexusHp == 1000
         state = CombatResolutionEngine.damageUnit(
             state = state,
             unitId = baron.instanceId,
@@ -292,7 +295,7 @@ class BaronNashorMapAndPowersUnitTest {
         )
         assertEquals(CombatPhase.GAME_OVER, state.phase)
         assertEquals(true, state.playerWon)
-        assertEquals(99, state.enemyNexusHp)
+        assertEquals(1000, state.enemyNexusHp)
 
         // Subsequent checkGameOver does not overwrite instant victory
         val checked = CombatResolutionEngine.checkGameOver(state.copy(playerNexusHp = 0))

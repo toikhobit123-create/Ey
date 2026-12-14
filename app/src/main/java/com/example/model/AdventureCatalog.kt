@@ -692,8 +692,9 @@ object AdventureCatalog {
                     enemyName = "Baron Nashor",
                     enemyPowerTitle = "Vực Thẳm",
                     enemyPowerDescription = "Bắt Đầu Trận Đấu: Địch Thủ triệu hồi Baron Nashor. Khi Baron Nashor bị tiêu diệt, ngươi thắng.",
-                    enemyMaxHp = 99,
-                    enemyStartingMana = 4,
+                    enemyMaxHp = 1000,
+                    enemyStartingMana = 5,
+                    enemyDeckCopiesPerCard = 5,
                     enemyDeckCardIds = listOf(
                         "card_dong_bang_sieu_toc",
                         "card_phuc_han",

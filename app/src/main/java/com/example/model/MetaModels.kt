@@ -165,6 +165,7 @@ data class MapNode(
     val enemyMaxHp: Int = 20,
     val enemyStartingMana: Int = 1,
     val enemyDeckCardIds: List<String> = emptyList(),
+    val enemyDeckCopiesPerCard: Int = 3,
     val goldReward: Int = 60,
     val nextNodeIds: List<String> = emptyList(),
     val enemyModifiers: List<GlobalMutator> = emptyList(),

@@ -94,6 +94,48 @@ class BaronNashorDeckUnitTest {
         assertEquals(Region.BANDLE_CITY, linhXu.region)
         assertEquals(Region.SHADOW_ISLES, linhXu.secondaryRegion)
         assertEquals(listOf(Region.BANDLE_CITY, Region.SHADOW_ISLES), linhXu.allRegions)
+
+        assertEquals(1000, boss.enemyMaxHp)
+        assertEquals(5, boss.enemyStartingMana)
+        assertEquals(5, boss.enemyDeckCopiesPerCard)
+
+        val champ = CardCatalog.getChampion("champ_lux")
+        val boostedDeck = champ.baseDeck.map { it.copy(copies = it.copies + 2) }
+        val encounterState = RoundEngine.createEncounter(
+            runState = com.example.model.RunState(
+                runId = "test_baron_46",
+                adventureId = adv.id,
+                championId = champ.id,
+                currentNodeId = boss.id,
+                completedNodeIds = emptyList(),
+                currentNexusHp = 40,
+                maxNexusHp = 40,
+                gold = 0,
+                rerollsRemaining = 0,
+                runDeck = boostedDeck
+            ),
+            loadout = com.example.model.ChampionLoadout(
+                championId = champ.id,
+                isUnlocked = true,
+                starLevel = 1,
+                championLevel = 1
+            ),
+            adventure = adv,
+            node = boss,
+            rng = Random(42),
+            rngSeed = 42L
+        )
+        assertEquals(1000, encounterState.enemyMaxHp)
+        assertEquals(1000, encounterState.enemyNexusHp)
+        assertEquals(5, encounterState.enemyMana)
+        assertEquals(1, encounterState.enemyBoard.count { it.template.id == "card_baron_nashor" })
+        val allDeckCards = encounterState.enemyHand + encounterState.enemyDrawPile
+        assertEquals(45, allDeckCards.size)
+        assertEquals(46, allDeckCards.size + encounterState.enemyBoard.count { it.template.id == "card_baron_nashor" })
+        expectedIds.forEach { cardId ->
+            assertEquals("Expected 5 copies of $cardId in boss deck", 5, allDeckCards.count { it.id == cardId })
+        }
+        assertEquals(0, allDeckCards.count { it.id == "card_baron_nashor" })
     }
 
     @Test
